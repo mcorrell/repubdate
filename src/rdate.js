@@ -1,7 +1,7 @@
 import { timeDay } from 'd3-time';
 import { roman, months, days, dayNames } from './dayData.js';
 
-var rdate = module.exports;
+var rdate = {};
 
 rdate.startDate = new Date("1792-09-22");
 
@@ -222,3 +222,5 @@ Date.prototype.toRevolutionaryString = function(mode){
 Date.prototype.toRevolutionaryObject = function(){
   return rdate.getObject(this);
 }
+
+export default rdate;

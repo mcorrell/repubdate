@@ -1,9 +1,11 @@
 'use strict';
+import chai from "chai";
+import rdate from "../src/rdate.js";
 
-var assert = require("chai").assert;
-var rdate = require("../src/rdate");
+var assert = chai.assert;
 var date = new Date("09-30-1793");
 var cdate = new Date("09-20-1793");
+
 
 describe('rdate', function() {
   it("should have 12 months of 30 days, plus up to 6 complementary days", function() {
