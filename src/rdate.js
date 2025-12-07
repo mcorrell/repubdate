@@ -1,5 +1,5 @@
-var d3 = require("d3-time");
-import { roman, months, days, dayNames } from './dayData';
+import { timeDay } from 'd3-time';
+import { roman, months, days, dayNames } from './dayData.js';
 
 var rdate = module.exports;
 
@@ -58,7 +58,7 @@ rdate.getYear = function(date){
 };
 
 rdate.getMonth = function(date){
-  var daysElapsed = d3.timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
+  var daysElapsed = timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
   var month = Math.floor(daysElapsed/30) + 1;
   return month<=12 ? month : 0;
 };
@@ -118,7 +118,7 @@ rdate.getFirstDay = function(year){
 }
 
 rdate.getDay = function(date){
-  var daysElapsed = d3.timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
+  var daysElapsed = timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
   return (daysElapsed%30)+1;
 };
 
@@ -217,4 +217,8 @@ rdate.getObject = function(date){
 
 Date.prototype.toRevolutionaryString = function(mode){
   return rdate.getString(this,mode);
+}
+
+Date.prototype.toRevolutionaryObject = function(){
+  return rdate.getObject(this);
 }
