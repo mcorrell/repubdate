@@ -1,20 +1,22 @@
 'use strict';
 import chai from "chai";
 import rdate from "../src/rdate.js";
+import { dayNames } from "../src/dayData.js";
 
 var assert = chai.assert;
 var date = new Date("09-30-1793");
 var cdate = new Date("09-20-1793");
 
-
-describe('rdate', function() {
+describe('dayNames', function() {
   it("should have 12 months of 30 days, plus up to 6 complementary days", function() {
     assert.equal(dayNames[0].length,6);
     for(var i = 1;i<dayNames.length;i++){
       assert.equal(dayNames[i].length,30);
     }
   });
+})
 
+describe('rdate', function() {
   describe('toRoman', function() {
     it("should handle positive values", function() {
       assert.equal(rdate.toRoman(999),"CMXCIX");
