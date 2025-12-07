@@ -7,9 +7,9 @@ var cdate = new Date("09-20-1793");
 
 describe('rdate', function() {
   it("should have 12 months of 30 days, plus up to 6 complementary days", function() {
-    assert.equal(rdate.dayNames[0].length,6);
-    for(var i = 1;i<rdate.dayNames.length;i++){
-      assert.equal(rdate.dayNames[i].length,30);
+    assert.equal(dayNames[0].length,6);
+    for(var i = 1;i<dayNames.length;i++){
+      assert.equal(dayNames[i].length,30);
     }
   });
 
