@@ -182,4 +182,10 @@ describe('rdate', function() {
     assert.equal((new Date("07-27-1794")).toRevolutionaryString(),"9 Thermidor, an II");
   });
 
+  it("should surface the computed information about these important dates in object form if desired", function() {
+    var revolutionaryObject = new Date("11-9-1799").toRevolutionaryObject();
+    assert.equal(revolutionaryObject.month.name, "Brumaire")
+    assert.equal(revolutionaryObject.day.name, "Dentelaire");
+    assert.equal(revolutionaryObject.year.roman, "VIII");
+  })
 });
