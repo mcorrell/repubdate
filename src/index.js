@@ -1,3 +1,3 @@
-import rdate from "./rdate.js";
+import repubdate from "./rdate.js";
 
-export default rdate;
+export default repubdate;

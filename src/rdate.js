@@ -1,11 +1,11 @@
 import { timeDay } from 'd3-time';
 import { roman, months, days, dayNames } from './dayData.js';
 
-var rdate = {};
+var repubdate = {};
 
-rdate.startDate = new Date("1792-09-22");
+repubdate.startDate = new Date("1792-09-22");
 
-rdate.toRoman = function(decimal){
+repubdate.toRoman = function(decimal){
   var place,i,s = "";
   if(decimal<0){
     decimal*=-1;
@@ -20,7 +20,7 @@ rdate.toRoman = function(decimal){
   return s;
 };
 
-rdate.isLeapYear = function(year){
+repubdate.isLeapYear = function(year){
   if(year%4!=0){
     return false;
   }
@@ -35,16 +35,16 @@ rdate.isLeapYear = function(year){
   }
 }
 
-rdate.getYear = function(date){
+repubdate.getYear = function(date){
   var year = date.getFullYear();
-  var ryear = year-rdate.startDate.getFullYear();
+  var ryear = year-repubdate.startDate.getFullYear();
 
   if(date.getMonth() > 8){
     ryear++;
   }
 
   else if(date.getMonth()==8){
-    var first = rdate.getFirstDay(ryear+1);
+    var first = repubdate.getFirstDay(ryear+1);
     if(date.getDate()>=first.getDate()){
       ryear++;
     }
@@ -57,33 +57,33 @@ rdate.getYear = function(date){
   return ryear;
 };
 
-rdate.getMonth = function(date){
-  var daysElapsed = timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
+repubdate.getMonth = function(date){
+  var daysElapsed = timeDay.count(repubdate.getFirstDay(repubdate.getYear(date)),date);
   var month = Math.floor(daysElapsed/30) + 1;
   return month<=12 ? month : 0;
 };
 
-rdate.getMonthName = function(date,mode){
+repubdate.getMonthName = function(date,mode){
   var monthString = "";
   switch(mode){
 
     case "short":
-      monthString = months[rdate.getMonth(date)].sname;
+      monthString = months[repubdate.getMonth(date)].sname;
     break;
 
     case "english":
-      monthString = months[rdate.getMonth(date)].ename;
+      monthString = months[repubdate.getMonth(date)].ename;
     break;
 
     case "standard":
     default:
-      monthString = months[rdate.getMonth(date)].name;
+      monthString = months[repubdate.getMonth(date)].name;
     break;
   }
   return monthString;
 }
 
-rdate.getFirstDay = function(year){
+repubdate.getFirstDay = function(year){
     var firstDay = 22;
     if(year<0){
       year++;
@@ -111,25 +111,25 @@ rdate.getFirstDay = function(year){
       }
 
     }
-    else if(rdate.isLeapYear(year)){
+    else if(repubdate.isLeapYear(year)){
       firstDay = 23;
     }
-    return new Date((year+rdate.startDate.getFullYear()-1)+"-09-"+(firstDay+1));
+    return new Date((year+repubdate.startDate.getFullYear()-1)+"-09-"+(firstDay+1));
 }
 
-rdate.getDay = function(date){
-  var daysElapsed = timeDay.count(rdate.getFirstDay(rdate.getYear(date)),date);
+repubdate.getDay = function(date){
+  var daysElapsed = timeDay.count(repubdate.getFirstDay(repubdate.getYear(date)),date);
   return (daysElapsed%30)+1;
 };
 
-rdate.getDayName = function(date,mode){
-  var day = rdate.getDay(date);
+repubdate.getDayName = function(date,mode){
+  var day = repubdate.getDay(date);
   return days[(day-1)%10].name;
 };
 
-rdate.getCelebrant = function(date,mode){
-  var month = rdate.getMonth(date);
-  var day = rdate.getDay(date);
+repubdate.getCelebrant = function(date,mode){
+  var month = repubdate.getMonth(date);
+  var day = repubdate.getDay(date);
   var celebrantString = "";
   switch(mode){
 
@@ -146,81 +146,81 @@ rdate.getCelebrant = function(date,mode){
   return celebrantString;
 };
 
-rdate.getString = function(date,mode){
+repubdate.getString = function(date,mode){
   var dateString = "";
   switch(mode){
     case "short":
-      dateString = rdate.getDay(date) + " " + rdate.getMonthName(date,"short") +
-      ", " + rdate.toRoman(rdate.getYear(date));
+      dateString = repubdate.getDay(date) + " " + repubdate.getMonthName(date,"short") +
+      ", " + repubdate.toRoman(repubdate.getYear(date));
     break;
 
     case "verbose":
-      if(rdate.getMonth(date)==0){
-        dateString = rdate.getCelebrant(date) + ", année de la République " +
-        rdate.toRoman(rdate.getYear(date));
+      if(repubdate.getMonth(date)==0){
+        dateString = repubdate.getCelebrant(date) + ", année de la République " +
+        repubdate.toRoman(repubdate.getYear(date));
       }
       else{
-        dateString = rdate.getDayName(date) + " " + rdate.getDay(date)
-        + " " + rdate.getMonthName(date) + ", année de la République "+
-        rdate.toRoman(rdate.getYear(date)) + ", le jour du " +
-        rdate.getCelebrant(date);
+        dateString = repubdate.getDayName(date) + " " + repubdate.getDay(date)
+        + " " + repubdate.getMonthName(date) + ", année de la République "+
+        repubdate.toRoman(repubdate.getYear(date)) + ", le jour du " +
+        repubdate.getCelebrant(date);
       }
     break;
 
     case "english":
-      if(rdate.getMonth(date)==0){
-        dateString = rdate.getCelebrant(date,"english") + ", year of the Republic " +
-        rdate.toRoman(rdate.getYear(date));
+      if(repubdate.getMonth(date)==0){
+        dateString = repubdate.getCelebrant(date,"english") + ", year of the Republic " +
+        repubdate.toRoman(repubdate.getYear(date));
       }
       else{
-        dateString = rdate.getDayName(date) + " " + rdate.getDay(date)
-        + " " + rdate.getMonthName(date) + ", year of the Republic "+
-        rdate.toRoman(rdate.getYear(date)) + ", the day of " +
-        rdate.getCelebrant(date,"english");
+        dateString = repubdate.getDayName(date) + " " + repubdate.getDay(date)
+        + " " + repubdate.getMonthName(date) + ", year of the Republic "+
+        repubdate.toRoman(repubdate.getYear(date)) + ", the day of " +
+        repubdate.getCelebrant(date,"english");
       }
     break;
 
     case "numeric":
-      if(rdate.getMonth(date)==0){
-        dateString = rdate.getDay(date) + "/13/" +
-        rdate.getYear(date);
+      if(repubdate.getMonth(date)==0){
+        dateString = repubdate.getDay(date) + "/13/" +
+        repubdate.getYear(date);
       }
       else{
-        dateString = rdate.getDay(date) + "/" + rdate.getMonth(date) + "/" +
-        rdate.getYear(date);
+        dateString = repubdate.getDay(date) + "/" + repubdate.getMonth(date) + "/" +
+        repubdate.getYear(date);
       }
     break;
 
     default:
     case "standard":
-      dateString = rdate.getDay(date) + " " + rdate.getMonthName(date) + ", an " +
-      rdate.toRoman(rdate.getYear(date));
+      dateString = repubdate.getDay(date) + " " + repubdate.getMonthName(date) + ", an " +
+      repubdate.toRoman(repubdate.getYear(date));
     break;
   }
 
   return dateString;
 };
 
-rdate.getObject = function(date){
+repubdate.getObject = function(date){
   var obj = {};
-  var day = rdate.getDay(date);
-  var month = rdate.getMonth(date);
-  var year = rdate.getYear(date);
+  var day = repubdate.getDay(date);
+  var month = repubdate.getMonth(date);
+  var year = repubdate.getYear(date);
   obj.month = Object.assign({},months[month]);
   obj.month.number = month;
   obj.day = Object.assign({},dayNames[month][(day-1)]);
   obj.day.dname = days[(day-1)%10].name;
   obj.day.number = day;
-  obj.year = { number: year, roman:rdate.toRoman(year)};
+  obj.year = { number: year, roman:repubdate.toRoman(year)};
   return obj;
 }
 
 Date.prototype.toRevolutionaryString = function(mode){
-  return rdate.getString(this,mode);
+  return repubdate.getString(this,mode);
 }
 
 Date.prototype.toRevolutionaryObject = function(){
-  return rdate.getObject(this);
+  return repubdate.getObject(this);
 }
 
-export default rdate;
+export default repubdate;
