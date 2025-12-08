@@ -1,3 +1,3 @@
-var repubdate = require("./rdate.js");
+import repubdate from "./rdate.js";
 
-module.exports = repubdate;
+export default repubdate;
